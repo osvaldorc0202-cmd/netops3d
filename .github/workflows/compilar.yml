@@ -1,6 +1,8 @@
-name: Compilar APK (desde el zip)
+name: Compilar APK de Android
 on:
   workflow_dispatch:
+  push:
+    branches: [main, master]
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -8,15 +10,12 @@ jobs:
       image: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-      - name: Descomprimir proyecto
-        run: |
-          mkdir -p proj
-          unzip -q "$(ls *.zip | head -n 1)" -d proj
-          echo "PROJ=$(dirname "$(find proj -name project.godot | head -n 1)")" >> $GITHUB_ENV
-      - name: Preparar Godot y Android
+      - name: Preparar plantillas, clave de depuracion y ajustes del editor
         run: |
           mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
-          if [ ! -d ~/.local/share/godot/export_templates/4.3.stable ]; then mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable; fi
+          if [ ! -d ~/.local/share/godot/export_templates/4.3.stable ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/
+          fi
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
           JAVA_DIR=$(dirname $(dirname $(readlink -f $(which javac))))
           cat > ~/.config/godot/editor_settings-4.tres <<EOS
@@ -28,13 +27,13 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOS
-      - name: Importar y exportar APK
+      - name: Importar proyecto
+        run: godot --headless --verbose --import
+      - name: Exportar APK
         run: |
-          cd "$PROJ"
           mkdir -p build
-          godot --headless --import || true
           godot --headless --export-debug "Android" build/NetOps3D.apk
       - uses: actions/upload-artifact@v4
         with:
           name: NetOps3D-apk
-          path: ${{ env.PROJ }}/build/NetOps3D.apk
+          path: build/NetOps3D.apk
