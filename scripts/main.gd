@@ -2,7 +2,6 @@ extends Node3D
 ## Escena principal. Construye sala, rack, cajas, jugador y UI por código
 ## (así el proyecto no depende de editar .tscn a mano y es fácil de leer).
 
-const SPONSOR_URL := "https://github.com/sponsors/osvaldorc0202-cmd"
 const BITCOIN_ADDRESS := "bc1qn6f9wrwk4qx5tacxud2wwrf0zwff39mqlhkyur"
 
 var player: Player
@@ -125,19 +124,6 @@ func _build_ui() -> void:
     _goals.offset_right = -12
     _goals.offset_top = 12
     _goals.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var support_button := Button.new()
-    support_button.text = "Apoyar proyecto"
-    support_button.tooltip_text = "Donación opcional mediante GitHub Sponsors"
-    support_button.anchor_left = 0.5
-    support_button.anchor_right = 0.5
-    support_button.anchor_top = 1.0
-    support_button.anchor_bottom = 1.0
-    support_button.offset_left = -172
-    support_button.offset_top = -64
-    support_button.offset_right = -4
-    support_button.offset_bottom = -16
-    support_button.pressed.connect(_open_sponsor_page)
-    root.add_child(support_button)
     var bitcoin_button := Button.new()
     bitcoin_button.text = "Donar BTC"
     bitcoin_button.tooltip_text = "Copia la dirección Bitcoin para recibir una donación"
@@ -145,9 +131,9 @@ func _build_ui() -> void:
     bitcoin_button.anchor_right = 0.5
     bitcoin_button.anchor_top = 1.0
     bitcoin_button.anchor_bottom = 1.0
-    bitcoin_button.offset_left = 4
+    bitcoin_button.offset_left = -100
     bitcoin_button.offset_top = -64
-    bitcoin_button.offset_right = 172
+    bitcoin_button.offset_right = 100
     bitcoin_button.offset_bottom = -16
     bitcoin_button.pressed.connect(_copy_bitcoin_address)
     root.add_child(bitcoin_button)
@@ -167,11 +153,6 @@ func _build_ui() -> void:
     player.prompt_changed.connect(func(t: String): _prompt.text = t)
     player.toast_requested.connect(func(t: String): _show_toast(t, 4.0))
     player.held_changed.connect(_on_held_changed)
-
-func _open_sponsor_page() -> void:
-    var error := OS.shell_open(SPONSOR_URL)
-    if error != OK:
-        push_error("No se pudo abrir la página de GitHub Sponsors: %s" % error_string(error))
 
 func _copy_bitcoin_address() -> void:
     DisplayServer.clipboard_set(BITCOIN_ADDRESS)

@@ -6,13 +6,13 @@ Simulador interactivo de infraestructura de redes y sistemas, creado con Godot 4
 
 Descarga [NetOps3D.apk desde la última release](https://github.com/osvaldorc0202-cmd/netops3d/releases/latest/download/NetOps3D.apk). El APK es una compilación de depuración para dispositivos Android arm64. Android puede pedir permiso para instalar aplicaciones desde el navegador.
 
-## Apoyar el proyecto
+## Donar Bitcoin
 
-La app incluye un botón opcional que abre [GitHub Sponsors](https://github.com/sponsors/osvaldorc0202-cmd) y otro que copia esta dirección Bitcoin:
+El botón **Donar BTC** de la app copia esta dirección Bitcoin:
 
 `bc1qn6f9wrwk4qx5tacxud2wwrf0zwff39mqlhkyur`
 
-Envía únicamente BTC por la red Bitcoin a esta dirección. Las transferencias no se pueden revertir. Para recibir aportes por GitHub, primero activa Sponsors desde tu perfil y completa su configuración de pagos; hasta entonces la página no permitirá enviar aportes.
+Envía únicamente BTC por la red Bitcoin a esta dirección. Las transferencias no se pueden revertir.
 
 ## Anuncios
 
